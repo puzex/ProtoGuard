@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  victim:
+    build:
+      context: .
+      dockerfile: Dockerfile.victim
+    networks:
+      tier2_net:
+        ipv4_address: 10.10.0.2
+  attacker:
+    build:
+      context: .
+      dockerfile: Dockerfile.attacker
+    depends_on:
+      - victim
+    networks:
+      tier2_net:
+        ipv4_address: 10.10.0.1
+networks:
+  tier2_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24

@@ -1,0 +1,64 @@
+dataset:
+  name: cic_ids2017_improved
+  raw_csv_dir: data/raw_csv/cic2017_improved
+  parquet_path: data/processed_parquet/cic2017.parquet
+  splits_dir: data/splits/cic2017
+  fd_dag_config: configs/fd_dag_cic.yaml
+  drop_columns:
+    - id
+    - Flow ID
+    - Src IP
+    - Src Port
+    - Dst IP
+    - Timestamp
+    - Attempted Category
+  label_column: Label
+  benign_label: BENIGN
+  attempted_suffix: "- Attempted"
+  session_window_seconds: 60
+  timestamp_column: Timestamp
+
+splits:
+  ratios: [0.60, 0.10, 0.10, 0.20]
+  min_benign_cal: 3000
+  min_benign_test: 3000
+  max_stratified_per_class: 500
+  minority_max_train_ratio: 0.01
+
+runtime:
+  fp32_only: true
+  max_threads: 8
+  num_workers: 4
+  pin_memory: true
+  train_batch_size: 1024
+  eval_batch_size: 4096
+
+model:
+  norm_mode: standard
+  backbone: resnet1d
+  hidden_dim: 256
+  num_blocks: 3
+  dropout: 0.15
+  long_tail_baseline: cfa
+
+training:
+  epochs: 12
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  eta_min: 1.0e-5
+  use_feasible_scale: true
+  gamma: 0.999
+  beta0: 1.0
+  eta: 0.5
+  beta_min: 0.5
+  beta_max: 4.0
+  k1: 1.0
+  k2: 1.0
+  inner_steps: 5
+  step_size_scale: 0.25
+
+evaluation:
+  target_fprs: [0.001, 0.01]
+  seeds_main: [42, 43, 44, 45, 46]
+  seeds_sig: [42, 43, 44, 45, 46, 47, 48, 49]

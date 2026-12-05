@@ -1,0 +1,149 @@
+extractor:
+  name: Argus/Bro (UNSW-NB15)
+  dataset_schema: unsw_nb15_42_features
+  variance_denominator: none
+  mtu_bytes: 1500
+  ipv4_header_bytes: 20
+
+feature_names:
+  - proto_id
+  - service_id
+  - state_id
+  - dur
+  - spkts
+  - dpkts
+  - sbytes
+  - dbytes
+  - rate
+  - sttl
+  - dttl
+  - sload
+  - dload
+  - sloss
+  - dloss
+  - sinpkt
+  - dinpkt
+  - sjit
+  - djit
+  - swin
+  - stcpb
+  - dtcpb
+  - dwin
+  - tcprtt
+  - synack
+  - ackdat
+  - smean
+  - dmean
+  - trans_depth
+  - response_body_len
+  - ct_srv_src
+  - ct_state_ttl
+  - ct_dst_ltm
+  - ct_src_dport_ltm
+  - ct_dst_sport_ltm
+  - ct_dst_src_ltm
+  - is_ftp_login
+  - ct_ftp_cmd
+  - ct_flw_http_mthd
+  - ct_src_ltm
+  - ct_srv_dst
+  - is_sm_ips_ports
+
+node_groups:
+  immutable:
+    - proto_id
+    - service_id
+    - state_id
+    - sttl
+    - swin
+    - stcpb
+    - synack
+    - ackdat
+    - tcprtt
+    - trans_depth
+    - is_ftp_login
+    - ct_ftp_cmd
+    - ct_flw_http_mthd
+    - is_sm_ips_ports
+  env:
+    - dpkts
+    - dbytes
+    - dttl
+    - dloss
+    - dinpkt
+    - djit
+    - dwin
+    - dtcpb
+    - dmean
+    - response_body_len
+    - ct_srv_src
+    - ct_state_ttl
+    - ct_dst_ltm
+    - ct_src_dport_ltm
+    - ct_dst_sport_ltm
+    - ct_dst_src_ltm
+    - ct_src_ltm
+    - ct_srv_dst
+  action_primitive:
+    - dur
+    - spkts
+    - sbytes
+    - sloss
+    - sinpkt
+    - sjit
+  monotonic_nonneg_primitives:
+    - dur
+    - spkts
+    - sbytes
+  bounded_shape_vars:
+    - sloss
+    - sinpkt
+    - sjit
+  deterministic_dep:
+    - smean
+    - rate
+    - sload
+    - dload
+
+integer_features:
+  - proto_id
+  - service_id
+  - state_id
+  - spkts
+  - dpkts
+  - sbytes
+  - dbytes
+  - sttl
+  - dttl
+  - sloss
+  - dloss
+  - swin
+  - stcpb
+  - dtcpb
+  - dwin
+  - smean
+  - dmean
+  - trans_depth
+  - response_body_len
+  - ct_srv_src
+  - ct_state_ttl
+  - ct_dst_ltm
+  - ct_src_dport_ltm
+  - ct_dst_sport_ltm
+  - ct_dst_src_ltm
+  - is_ftp_login
+  - ct_ftp_cmd
+  - ct_flw_http_mthd
+  - ct_src_ltm
+  - ct_srv_dst
+  - is_sm_ips_ports
+
+default_budget:
+  max_extra_fwd_pkts: 10
+  max_extra_fwd_pkt_ratio: 0.5
+  max_extra_fwd_bytes: 4096.0
+  max_extra_delay_sec: 10.0
+
+tolerances:
+  rtol: 1.0e-2
+  atol: 1.0

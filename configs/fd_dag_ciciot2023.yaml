@@ -1,0 +1,108 @@
+extractor:
+  name: DPKT/CICIoT2023-32 (Window-Invariant)
+  dataset_schema: ciciot2023_32_features
+  variance_denominator: sample_n_minus_1_w10
+  mtu_bytes: 1514
+  ipv4_header_bytes: 20
+
+feature_names:
+  - header_length
+  - protocol_type
+  - time_to_live
+  - rate
+  - fin_flag_number
+  - syn_flag_number
+  - rst_flag_number
+  - psh_flag_number
+  - ack_flag_number
+  - ece_flag_number
+  - cwr_flag_number
+  - http
+  - https
+  - dns
+  - telnet
+  - smtp
+  - ssh
+  - irc
+  - tcp
+  - udp
+  - dhcp
+  - arp
+  - icmp
+  - igmp
+  - ipv
+  - llc
+  - min_packet_size
+  - max_packet_size
+  - mean_packet_size
+  - std_packet_size
+  - inter_arrival_time
+  - packet_size_variance
+
+node_groups:
+  immutable:
+    - protocol_type
+    - http
+    - https
+    - dns
+    - telnet
+    - smtp
+    - ssh
+    - irc
+    - tcp
+    - udp
+    - dhcp
+    - arp
+    - icmp
+    - igmp
+    - ipv
+    - llc
+  env:
+    - time_to_live
+  action_primitive:
+    - mean_packet_size
+    - inter_arrival_time
+    - header_length
+    - min_packet_size
+    - max_packet_size
+    - std_packet_size
+    - fin_flag_number
+    - syn_flag_number
+    - rst_flag_number
+    - psh_flag_number
+    - ack_flag_number
+    - ece_flag_number
+    - cwr_flag_number
+  monotonic_nonneg_primitives:
+    - mean_packet_size
+    - inter_arrival_time
+    - header_length
+  bounded_shape_vars:
+    - min_packet_size
+    - max_packet_size
+    - std_packet_size
+    - fin_flag_number
+    - syn_flag_number
+    - rst_flag_number
+    - psh_flag_number
+    - ack_flag_number
+    - ece_flag_number
+    - cwr_flag_number
+  deterministic_dep:
+    - packet_size_variance
+    - rate
+
+integer_features:
+  - protocol_type
+  - min_packet_size
+  - max_packet_size
+
+default_budget:
+  max_extra_mean_bytes: 512.0
+  max_extra_iat_sec: 1.0
+  max_extra_hdr_bytes: 40.0
+  max_flag_frac_delta: 0.25
+
+tolerances:
+  rtol: 1.0e-3
+  atol: 1.0e-2
